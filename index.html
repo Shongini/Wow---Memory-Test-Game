@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WoW Memory Test Game</title>
+  <meta name="description" content="A World of Warcraft inspired memory card game with 12 class pairs.">
+  <meta name="author" content="Dawid Chryc">
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <h1>World of Warcraft Memory Test</h1>
+    <p>Match all 12 class pairs inspired by <a href="https://worldofwarcraft.com" target="_blank" rel="noreferrer">World of Warcraft</a>.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel stats-panel" aria-label="Game statistics">
+      <div class="stat">
+        <span class="stat-label">Moves</span>
+        <strong id="moves">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Pairs</span>
+        <strong id="pairs">0/12</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <strong id="timer">00:00</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Best</span>
+        <strong id="best-score">-</strong>
+      </div>
+
+      <label class="control" for="shuffle-mode">
+        Board mode
+        <select id="shuffle-mode">
+          <option value="shuffle" selected>Random shuffle</option>
+          <option value="legacy">Classic layouts</option>
+        </select>
+      </label>
+
+      <button id="restart-btn" type="button" class="btn">New game</button>
+      <p id="status" class="status" role="status" aria-live="polite">Loading game...</p>
+    </section>
+
+    <section class="panel board-panel">
+      <div id="board" class="board" aria-label="Memory board"></div>
+    </section>
+  </main>
+
+  <div id="win-overlay" class="win-overlay" hidden>
+    <div class="win-card">
+      <h2>Victory!</h2>
+      <p id="win-summary"></p>
+      <button id="play-again-btn" type="button" class="btn">Play again</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Built by Dawid Chryc | QA portfolio project</p>
+  </footer>
+
+  <script src="js/game-logic.js"></script>
+  <script src="js/memory.js"></script>
+</body>
+</html>
