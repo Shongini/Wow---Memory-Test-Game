@@ -1,30 +1,30 @@
-const WOW_CLASSES = [
-  { id: "demonhunter", file: "demonhunter.jpg", label: "Demon Hunter" },
-  { id: "dkej", file: "dkej.jpg", label: "Death Knight" },
-  { id: "dudu", file: "dudu.jpg", label: "Druid" },
-  { id: "hunter", file: "hunter.jpg", label: "Hunter" },
-  { id: "lock", file: "lock.jpg", label: "Warlock" },
-  { id: "mag", file: "mag.jpg", label: "Mage" },
-  { id: "monk", file: "monk.jpg", label: "Monk" },
-  { id: "palek", file: "palek.jpg", label: "Paladin" },
-  { id: "prej", file: "prej.jpg", label: "Priest" },
-  { id: "rogal", file: "rogal.jpg", label: "Rogue" },
-  { id: "szam", file: "szam.jpg", label: "Shaman" },
-  { id: "war", file: "war.jpg", label: "Warrior" }
+const SYMBOLS = [
+  { id: "flame", file: "flame.svg", label: "Flame" },
+  { id: "crystal", file: "crystal.svg", label: "Crystal" },
+  { id: "shield", file: "shield.svg", label: "Shield" },
+  { id: "moon", file: "moon.svg", label: "Moon" },
+  { id: "sun", file: "sun.svg", label: "Sun" },
+  { id: "leaf", file: "leaf.svg", label: "Leaf" },
+  { id: "lightning", file: "lightning.svg", label: "Lightning" },
+  { id: "mountain", file: "mountain.svg", label: "Mountain" },
+  { id: "star", file: "star.svg", label: "Star" },
+  { id: "compass", file: "compass.svg", label: "Compass" },
+  { id: "wave", file: "wave.svg", label: "Wave" },
+  { id: "crown", file: "crown.svg", label: "Crown" }
 ];
 
 const LEGACY_LAYOUTS = [
-  ["dkej.jpg", "dudu.jpg", "palek.jpg", "demonhunter.jpg", "mag.jpg", "monk.jpg", "hunter.jpg", "lock.jpg", "prej.jpg", "war.jpg", "demonhunter.jpg", "dkej.jpg", "rogal.jpg", "szam.jpg", "dudu.jpg", "hunter.jpg", "mag.jpg", "lock.jpg", "prej.jpg", "rogal.jpg", "szam.jpg", "war.jpg", "palek.jpg", "monk.jpg"],
-  ["palek.jpg", "dudu.jpg", "lock.jpg", "hunter.jpg", "monk.jpg", "prej.jpg", "rogal.jpg", "mag.jpg", "dkej.jpg", "war.jpg", "szam.jpg", "demonhunter.jpg", "monk.jpg", "demonhunter.jpg", "lock.jpg", "dudu.jpg", "dkej.jpg", "mag.jpg", "hunter.jpg", "rogal.jpg", "palek.jpg", "prej.jpg", "war.jpg", "szam.jpg"],
-  ["dkej.jpg", "dudu.jpg", "hunter.jpg", "szam.jpg", "mag.jpg", "palek.jpg", "prej.jpg", "monk.jpg", "rogal.jpg", "demonhunter.jpg", "war.jpg", "lock.jpg", "war.jpg", "palek.jpg", "dkej.jpg", "dudu.jpg", "lock.jpg", "monk.jpg", "demonhunter.jpg", "prej.jpg", "rogal.jpg", "mag.jpg", "hunter.jpg", "szam.jpg"],
-  ["demonhunter.jpg", "dkej.jpg", "dudu.jpg", "hunter.jpg", "lock.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "prej.jpg", "rogal.jpg", "szam.jpg", "war.jpg", "demonhunter.jpg", "dkej.jpg", "dudu.jpg", "hunter.jpg", "lock.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "prej.jpg", "rogal.jpg", "szam.jpg", "war.jpg"],
-  ["demonhunter.jpg", "hunter.jpg", "dkej.jpg", "lock.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "prej.jpg", "rogal.jpg", "dudu.jpg", "szam.jpg", "war.jpg", "dkej.jpg", "demonhunter.jpg", "dudu.jpg", "hunter.jpg", "lock.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "prej.jpg", "rogal.jpg", "szam.jpg", "war.jpg"],
-  ["mag.jpg", "demonhunter.jpg", "dudu.jpg", "hunter.jpg", "lock.jpg", "monk.jpg", "palek.jpg", "dkej.jpg", "rogal.jpg", "szam.jpg", "war.jpg", "prej.jpg", "palek.jpg", "prej.jpg", "dudu.jpg", "lock.jpg", "hunter.jpg", "monk.jpg", "rogal.jpg", "szam.jpg", "mag.jpg", "dkej.jpg", "war.jpg", "demonhunter.jpg"],
-  ["demonhunter.jpg", "szam.jpg", "dudu.jpg", "monk.jpg", "hunter.jpg", "lock.jpg", "palek.jpg", "prej.jpg", "dkej.jpg", "mag.jpg", "rogal.jpg", "war.jpg", "demonhunter.jpg", "dkej.jpg", "dudu.jpg", "hunter.jpg", "lock.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "prej.jpg", "rogal.jpg", "szam.jpg", "war.jpg"],
-  ["rogal.jpg", "lock.jpg", "dkej.jpg", "hunter.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "demonhunter.jpg", "szam.jpg", "war.jpg", "dudu.jpg", "prej.jpg", "palek.jpg", "dudu.jpg", "lock.jpg", "hunter.jpg", "monk.jpg", "prej.jpg", "rogal.jpg", "mag.jpg", "dkej.jpg", "war.jpg", "szam.jpg", "demonhunter.jpg"],
-  ["war.jpg", "palek.jpg", "dkej.jpg", "dudu.jpg", "lock.jpg", "monk.jpg", "demonhunter.jpg", "prej.jpg", "rogal.jpg", "mag.jpg", "hunter.jpg", "szam.jpg", "demonhunter.jpg", "hunter.jpg", "dkej.jpg", "lock.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "prej.jpg", "rogal.jpg", "dudu.jpg", "szam.jpg", "war.jpg"],
-  ["monk.jpg", "demonhunter.jpg", "dudu.jpg", "dkej.jpg", "mag.jpg", "hunter.jpg", "lock.jpg", "rogal.jpg", "palek.jpg", "prej.jpg", "war.jpg", "szam.jpg", "hunter.jpg", "demonhunter.jpg", "dkej.jpg", "dudu.jpg", "prej.jpg", "lock.jpg", "mag.jpg", "monk.jpg", "palek.jpg", "rogal.jpg", "szam.jpg", "war.jpg"],
-  ["dudu.jpg", "szam.jpg", "monk.jpg", "demonhunter.jpg", "dkej.jpg", "dkej.jpg", "prej.jpg", "hunter.jpg", "palek.jpg", "demonhunter.jpg", "lock.jpg", "mag.jpg", "rogal.jpg", "lock.jpg", "mag.jpg", "war.jpg", "palek.jpg", "prej.jpg", "war.jpg", "hunter.jpg", "rogal.jpg", "dudu.jpg", "monk.jpg", "szam.jpg"]
+  ["crystal.svg", "shield.svg", "mountain.svg", "flame.svg", "leaf.svg", "lightning.svg", "moon.svg", "sun.svg", "star.svg", "crown.svg", "flame.svg", "crystal.svg", "compass.svg", "wave.svg", "shield.svg", "moon.svg", "leaf.svg", "sun.svg", "star.svg", "compass.svg", "wave.svg", "crown.svg", "mountain.svg", "lightning.svg"],
+  ["mountain.svg", "shield.svg", "sun.svg", "moon.svg", "lightning.svg", "star.svg", "compass.svg", "leaf.svg", "crystal.svg", "crown.svg", "wave.svg", "flame.svg", "lightning.svg", "flame.svg", "sun.svg", "shield.svg", "crystal.svg", "leaf.svg", "moon.svg", "compass.svg", "mountain.svg", "star.svg", "crown.svg", "wave.svg"],
+  ["crystal.svg", "shield.svg", "moon.svg", "wave.svg", "leaf.svg", "mountain.svg", "star.svg", "lightning.svg", "compass.svg", "flame.svg", "crown.svg", "sun.svg", "crown.svg", "mountain.svg", "crystal.svg", "shield.svg", "sun.svg", "lightning.svg", "flame.svg", "star.svg", "compass.svg", "leaf.svg", "moon.svg", "wave.svg"],
+  ["flame.svg", "crystal.svg", "shield.svg", "moon.svg", "sun.svg", "leaf.svg", "lightning.svg", "mountain.svg", "star.svg", "compass.svg", "wave.svg", "crown.svg", "flame.svg", "crystal.svg", "shield.svg", "moon.svg", "sun.svg", "leaf.svg", "lightning.svg", "mountain.svg", "star.svg", "compass.svg", "wave.svg", "crown.svg"],
+  ["flame.svg", "moon.svg", "crystal.svg", "sun.svg", "leaf.svg", "lightning.svg", "mountain.svg", "star.svg", "compass.svg", "shield.svg", "wave.svg", "crown.svg", "crystal.svg", "flame.svg", "shield.svg", "moon.svg", "sun.svg", "leaf.svg", "lightning.svg", "mountain.svg", "star.svg", "compass.svg", "wave.svg", "crown.svg"],
+  ["leaf.svg", "flame.svg", "shield.svg", "moon.svg", "sun.svg", "lightning.svg", "mountain.svg", "crystal.svg", "compass.svg", "wave.svg", "crown.svg", "star.svg", "mountain.svg", "star.svg", "shield.svg", "sun.svg", "moon.svg", "lightning.svg", "compass.svg", "wave.svg", "leaf.svg", "crystal.svg", "crown.svg", "flame.svg"],
+  ["flame.svg", "wave.svg", "shield.svg", "lightning.svg", "moon.svg", "sun.svg", "mountain.svg", "star.svg", "crystal.svg", "leaf.svg", "compass.svg", "crown.svg", "flame.svg", "crystal.svg", "shield.svg", "moon.svg", "sun.svg", "leaf.svg", "lightning.svg", "mountain.svg", "star.svg", "compass.svg", "wave.svg", "crown.svg"],
+  ["compass.svg", "sun.svg", "crystal.svg", "moon.svg", "leaf.svg", "lightning.svg", "mountain.svg", "flame.svg", "wave.svg", "crown.svg", "shield.svg", "star.svg", "mountain.svg", "shield.svg", "sun.svg", "moon.svg", "lightning.svg", "star.svg", "compass.svg", "leaf.svg", "crystal.svg", "crown.svg", "wave.svg", "flame.svg"],
+  ["crown.svg", "mountain.svg", "crystal.svg", "shield.svg", "sun.svg", "lightning.svg", "flame.svg", "star.svg", "compass.svg", "leaf.svg", "moon.svg", "wave.svg", "flame.svg", "moon.svg", "crystal.svg", "sun.svg", "leaf.svg", "lightning.svg", "mountain.svg", "star.svg", "compass.svg", "shield.svg", "wave.svg", "crown.svg"],
+  ["lightning.svg", "flame.svg", "shield.svg", "crystal.svg", "leaf.svg", "moon.svg", "sun.svg", "compass.svg", "mountain.svg", "star.svg", "crown.svg", "wave.svg", "moon.svg", "flame.svg", "crystal.svg", "shield.svg", "star.svg", "sun.svg", "leaf.svg", "lightning.svg", "mountain.svg", "compass.svg", "wave.svg", "crown.svg"],
+  ["shield.svg", "wave.svg", "lightning.svg", "flame.svg", "crystal.svg", "crystal.svg", "star.svg", "moon.svg", "mountain.svg", "flame.svg", "sun.svg", "leaf.svg", "compass.svg", "sun.svg", "leaf.svg", "crown.svg", "mountain.svg", "star.svg", "crown.svg", "moon.svg", "compass.svg", "shield.svg", "lightning.svg", "wave.svg"]
 ];
 
 function shuffleArray(items, randomFn = Math.random) {
@@ -39,7 +39,7 @@ function shuffleArray(items, randomFn = Math.random) {
 }
 
 function createShuffledDeck(randomFn = Math.random) {
-  const cards = WOW_CLASSES.flatMap((wowClass) => [wowClass.file, wowClass.file]);
+  const cards = SYMBOLS.flatMap((symbol) => [symbol.file, symbol.file]);
   return shuffleArray(cards, randomFn);
 }
 
@@ -83,7 +83,7 @@ function formatTime(totalSeconds) {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
-    WOW_CLASSES,
+    SYMBOLS,
     LEGACY_LAYOUTS,
     shuffleArray,
     createShuffledDeck,
@@ -97,7 +97,7 @@ if (typeof module !== "undefined" && module.exports) {
 
 if (typeof window !== "undefined") {
   window.GameLogic = {
-    WOW_CLASSES,
+    SYMBOLS,
     createDeck,
     cardsMatch,
     formatTime

@@ -16,7 +16,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Open Sans", sans-serif;
+  font-family: system-ui, sans-serif;
   color: var(--wow-text);
   background:
     radial-gradient(circle at top, rgba(120, 72, 180, 0.45), transparent 35%),
@@ -34,7 +34,7 @@ a {
 
 .hero h1 {
   margin: 0;
-  font-family: "Cinzel", serif;
+  font-family: Georgia, serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
   letter-spacing: 0.08em;
 }
@@ -198,7 +198,7 @@ a {
 
 .win-card h2 {
   margin: 0 0 1rem;
-  font-family: "Cinzel", serif;
+  font-family: Georgia, serif;
   color: var(--wow-success);
 }
 

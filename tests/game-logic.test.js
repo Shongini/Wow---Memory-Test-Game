@@ -1,5 +1,5 @@
 const {
-  WOW_CLASSES,
+  SYMBOLS,
   createDeck,
   cardsMatch,
   formatTime,
@@ -27,8 +27,8 @@ function testLegacyLayoutsAreValid() {
 }
 
 function testCardsMatch() {
-  assert(cardsMatch("war.jpg", "war.jpg"), "Identical cards should match.");
-  assert(!cardsMatch("war.jpg", "mag.jpg"), "Different cards should not match.");
+  assert(cardsMatch("crown.svg", "crown.svg"), "Identical cards should match.");
+  assert(!cardsMatch("crown.svg", "leaf.svg"), "Different cards should not match.");
 }
 
 function testFormatTime() {
