@@ -1,6 +1,6 @@
 (function () {
-  const CARD_BACK = "imgwow/tlologowow.jpg";
-  const ASSET_PATH = "imgwow/";
+  const CARD_BACK = "assets/back.svg";
+  const ASSET_PATH = "assets/";
   const STORAGE_KEY = "wow-memory-best-score";
   const PREVIEW_MS = 1800;
   const MATCH_DELAY_MS = 700;
@@ -25,10 +25,17 @@
   let matchedPairs = 0;
   let timerId = null;
   let elapsedSeconds = 0;
+  let pendingTimeout = null;
+  function readBest() {
+    try {
+      const score = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      return score && Number.isInteger(score.moves) && score.moves >= 0 && Number.isInteger(score.time) && score.time >= 0 ? score : null;
+    } catch { return null; }
+  }
 
   function getClassLabel(fileName) {
-    const wowClass = GameLogic.WOW_CLASSES.find((entry) => entry.file === fileName);
-    return wowClass ? wowClass.label : "Unknown class";
+    const symbol = GameLogic.SYMBOLS.find((entry) => entry.file === fileName);
+    return symbol ? symbol.label : "Unknown symbol";
   }
 
   function cardImage(fileName) {
@@ -42,44 +49,18 @@
   }
 
   function loadBestScore() {
-    const storedRaw = localStorage.getItem(STORAGE_KEY);
-
-    if (!storedRaw) {
-      bestScoreElement.textContent = "-";
-      return;
-    }
-
-    try {
-      const stored = JSON.parse(storedRaw);
-      bestScoreElement.textContent = `${stored.moves} moves in ${GameLogic.formatTime(stored.time)}`;
-    } catch {
-      bestScoreElement.textContent = storedRaw;
-    }
+    const stored = readBest();
+    bestScoreElement.textContent = stored ? `${stored.moves} moves in ${GameLogic.formatTime(stored.time)}` : "-";
   }
 
   function saveBestScore() {
-    const storedRaw = localStorage.getItem(STORAGE_KEY);
+    const stored = readBest();
     const current = { moves, time: elapsedSeconds };
-    let stored = null;
-
-    try {
-      stored = storedRaw ? JSON.parse(storedRaw) : null;
-    } catch {
-      stored = null;
-    }
-
-    const isBetter =
-      !stored ||
-      current.moves < stored.moves ||
-      (current.moves === stored.moves && current.time < stored.time);
-
-    if (isBetter) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-      bestScoreElement.textContent = `${current.moves} moves in ${GameLogic.formatTime(current.time)}`;
-      return true;
-    }
-
-    return false;
+    const better = !stored || moves < stored.moves || (moves === stored.moves && elapsedSeconds < stored.time);
+    if (!better) return false;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(current)); } catch { return false; }
+    loadBestScore();
+    return true;
   }
 
   function startTimer() {
@@ -154,7 +135,7 @@
 
     if (firstCardIndex === null) {
       firstCardIndex = index;
-      setStatus("Find the matching class.");
+      setStatus("Find the matching symbol.");
       return;
     }
 
@@ -172,7 +153,7 @@
 
     if (GameLogic.cardsMatch(deck[firstCardIndex], deck[index])) {
       setStatus("Match found!");
-      window.setTimeout(() => {
+      pendingTimeout = window.setTimeout(() => {
         firstCard.classList.add("card--matched");
         secondCard.classList.add("card--matched");
         firstCard.classList.remove("card--active");
@@ -195,7 +176,7 @@
     }
 
     setStatus("Miss. Try again.");
-    window.setTimeout(() => {
+    pendingTimeout = window.setTimeout(() => {
       firstCard.classList.remove("card--revealed", "card--active");
       secondCard.classList.remove("card--revealed", "card--active");
       firstCard.style.backgroundImage = `url("${CARD_BACK}")`;
@@ -216,6 +197,8 @@
   }
 
   function startGame() {
+    if (pendingTimeout !== null) window.clearTimeout(pendingTimeout);
+    pendingTimeout = null;
     stopTimer();
     winOverlay.hidden = true;
     lockBoard = true;
@@ -231,10 +214,10 @@
     setStatus("Memorize the board...");
     revealAllCards();
 
-    window.setTimeout(() => {
+    pendingTimeout = window.setTimeout(() => {
       hideUnmatchedCards();
       lockBoard = false;
-      setStatus("Your turn. Find all 12 class pairs.");
+      setStatus("Your turn. Find all 12 symbol pairs.");
     }, PREVIEW_MS);
   }
 
